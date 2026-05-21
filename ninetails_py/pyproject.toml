@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ninetails"
+version = "1.0.0"
+description = "A Python package for finding non-adenosine residues in poly(A) tails of Oxford Nanopore sequencing reads"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Natalia Gumińska", email = "nguminska@iimcb.gov.pl"}
+]
+maintainers = [
+    {name = "Natalia Gumińska", email = "nguminska@iimcb.gov.pl"}
+]
+keywords = [
+    "nanopore",
+    "oxford-nanopore",
+    "rna-sequencing",
+    "polya-tail",
+    "non-adenosine",
+    "modification-detection",
+    "bioinformatics",
+    "pod5",
+    "dorado"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "numpy>=1.20.0",
+    "pandas>=1.3.0",
+    "scipy>=1.7.0",
+    "tqdm>=4.62.0",
+]
+
+[project.optional-dependencies]
+pod5 = ["pod5>=0.1.0"]
+tensorflow = ["tensorflow>=2.10.0"]
+visualization = ["matplotlib>=3.5.0", "seaborn>=0.11.0"]
+all = [
+    "pod5>=0.1.0",
+    "tensorflow>=2.10.0",
+    "matplotlib>=3.5.0",
+    "seaborn>=0.11.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "mypy>=0.950",
+]
+
+[project.urls]
+Homepage = "https://github.com/LRB-IIMCB/ninetails"
+Documentation = "https://LRB-IIMCB.github.io/ninetails/"
+Repository = "https://github.com/LRB-IIMCB/ninetails.git"
+Issues = "https://github.com/LRB-IIMCB/ninetails/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ninetails_py*"]
+
+[tool.setuptools.package-dir]
+"" = "."
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
